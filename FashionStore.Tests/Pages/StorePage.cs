@@ -1,1 +1,18 @@
-using OpenQA.Selenium;using OpenQA.Selenium.Support.UI;namespace FashionStore.Tests.Pages;public sealed class StorePage(IWebDriver d){public int Count=>d.FindElements(By.CssSelector("[data-testid='product-card']")).Count;public string Badge=>d.FindElement(By.Id("cart-count")).Text;public void Search(string q){var e=d.FindElement(By.Id("search"));e.Clear();e.SendKeys(q);}public void Filter(string c)=>d.FindElement(By.CssSelector("[data-cat='"+c+"']")).Click();public void Add(int id)=>d.FindElement(By.CssSelector("[data-add='"+id+"']")).Click();public void OpenCart()=>d.FindElement(By.Id("open-cart")).Click();}
+using OpenQA.Selenium;
+namespace FashionStore.Tests.Pages;
+public sealed class StorePage(IWebDriver driver)
+{
+    public int Count => driver.FindElements(By.CssSelector("[data-testid='product-card']")).Count;
+    public string Badge => driver.FindElement(By.Id("cart-count")).Text;
+    public void Search(string query)
+    {
+        var search = driver.FindElement(By.Id("search"));
+        search.Clear();
+        search.SendKeys(query);
+    }
+    public void Filter(string category) =>
+        driver.FindElement(By.CssSelector("[data-cat='" + category + "']")).Click();
+    public void Add(int id) =>
+        driver.FindElement(By.CssSelector("[data-add='" + id + "']")).Click();
+    public void OpenCart() => driver.FindElement(By.Id("open-cart")).Click();
+}
