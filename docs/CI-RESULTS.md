@@ -1,0 +1,2 @@
+# CI Results
+Workflow GitHub Actions thực hiện restore, build và chạy suite ba lượt, xuất TRX artifacts. Sau khi push, ghi URL workflow, số test pass/fail từng lượt và liên kết artifact. Chỉ cập nhật số liệu sau khi kiểm tra run thực tế.

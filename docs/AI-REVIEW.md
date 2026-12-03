@@ -1,0 +1,2 @@
+# AI Review
+Dùng AI để rà soát locator, assertion, tính độc lập của test và khả năng flaky. Mọi đề xuất phải được đối chiếu DOM và chạy kiểm thử trước khi giữ lại. Sinh viên bổ sung ảnh phiên AI thật và ví dụ đề xuất đúng/sai đã kiểm chứng; không tạo bằng chứng giả.

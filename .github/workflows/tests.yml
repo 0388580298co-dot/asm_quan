@@ -1,0 +1,28 @@
+name: FashionStore tests
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - uses: browser-actions/setup-chrome@v1
+      - run: dotnet restore FashionStore.sln
+      - run: dotnet build FashionStore.sln --no-restore
+      - name: Run suite three times
+        run: for i in 1 2 3; do dotnet test FashionStore.Tests/FashionStore.Tests.csproj --no-build --results-directory TestResults/run-$i --logger "trx;LogFileName=tests.trx" || exit 1; done
+        env:
+          TestSettings__Headless: "true"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fashionstore-results
+          path: TestResults/**/*.trx
