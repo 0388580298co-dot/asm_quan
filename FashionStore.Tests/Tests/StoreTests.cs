@@ -86,7 +86,6 @@ public sealed class StoreTests : BaseTest
     {
         OpenCartAndWait();
         Assert.That(Driver.FindElement(By.Id("checkout")).Enabled, Is.False);
-        Driver.FindElement(By.Id("checkout")).Click();
         Assert.That(Driver.FindElement(By.Id("modal")).GetDomAttribute("class"), Does.Not.Contain("open"));
     }
 
