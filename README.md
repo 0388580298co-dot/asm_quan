@@ -1,52 +1,80 @@
-# FashionStore — Clothing Store Test Automation
+# FashionStore — Clothing Store & UI Test Automation
 
-Dự án kiểm thử tự động một cửa hàng thời trang trực tuyến mẫu bằng C# / .NET 8, NUnit 4 và Selenium WebDriver 4. Website demo được đặt trong `FashionStore.Web` để có thể chạy offline, không phụ thuộc website bên thứ ba.
+Bài tập xây dựng website bán quần áo FashionStore và kiểm thử giao diện tự động bằng C#/.NET 8, NUnit 4, Selenium WebDriver 4.
 
-## Công nghệ
-- C# / .NET 8
-- NUnit 4, NUnit3TestAdapter
-- Selenium WebDriver 4
-- Chrome / Chrome Headless
-- GitHub Actions
+## 1. Chức năng website
 
-## Chức năng website demo
-- Trang chủ cửa hàng thời trang, danh mục sản phẩm và tìm kiếm
-- Lọc theo danh mục, sắp xếp giá
-- Giỏ hàng: thêm, tăng/giảm số lượng, xóa sản phẩm
-- Thanh toán và kiểm tra dữ liệu người nhận
-- Responsive desktop/mobile
+- Giao diện cửa hàng thời trang responsive cho desktop, tablet và mobile.
+- 40 sản phẩm mẫu thuộc 4 nhóm: Áo, Quần, Váy, Phụ kiện.
+- Tìm kiếm theo tên; lọc danh mục; sắp xếp theo giá và tên.
+- Danh sách yêu thích; lọc riêng các sản phẩm đã yêu thích.
+- Giỏ hàng: thêm sản phẩm, tăng/giảm số lượng, xóa sản phẩm, tính tổng tiền.
+- Lưu giỏ hàng và danh sách yêu thích bằng LocalStorage.
+- Tính điều kiện miễn phí vận chuyển từ 599.000₫.
+- Form đặt hàng có kiểm tra dữ liệu và lưu đơn hàng demo vào LocalStorage.
+- Thông báo thao tác, trạng thái giỏ hàng trống và giao diện tối ưu cho màn hình nhỏ.
 
-## Cấu trúc
+## 2. Công nghệ
+
+- Frontend: HTML5, CSS3, JavaScript thuần.
+- Test: C# / .NET 8, NUnit 4, Selenium WebDriver 4.
+- Pattern: Page Object Model.
+- CI: GitHub Actions, Chrome Headless, TRX test report.
+
+## 3. Cấu trúc dự án
+
 ```text
-FashionStore.Web/       Website HTML/CSS/JavaScript dùng làm đối tượng kiểm thử
-FashionStore.Tests/     Bộ kiểm thử Selenium NUnit theo Page Object Model
+FashionStore.Web/
+  index.html
+  styles.css
+  app.js
+FashionStore.Tests/
   Configuration/
   Infrastructure/
   Pages/
-  TestData/
   Tests/
-docs/                   Báo cáo assignment, AI review, CI results
-.github/workflows/      CI chạy build và test
+docs/
+.github/workflows/tests.yml
 FashionStore.sln
 ```
 
-## Yêu cầu
-- .NET SDK 8
-- Google Chrome
+## 4. Cách chạy website
 
-## Chạy
+1. Clone hoặc tải repository.
+2. Mở thư mục `FashionStore.Web`.
+3. Mở file `index.html` bằng Chrome hoặc Edge.
+4. Có kết nối Internet để tải ảnh sản phẩm và Google Fonts; các chức năng giỏ hàng vẫn chạy ở trình duyệt.
+
+Không cần database hoặc API key. Đây là frontend demo: chưa có máy chủ xử lý đơn hàng, đăng nhập thật, quản lý kho hoặc cổng thanh toán.
+
+## 5. Chạy kiểm thử tự động
+
+Yêu cầu .NET SDK 8 và Google Chrome.
+
+Mở terminal tại thư mục gốc repository:
+
 ```bash
 dotnet restore FashionStore.sln
 dotnet build FashionStore.sln
 dotnet test FashionStore.Tests/FashionStore.Tests.csproj
 ```
-Website demo được mở trực tiếp từ file HTML trong repository nên không cần database, API key hoặc tài khoản bên ngoài. Mặc định Chrome chạy headless; đặt `TestSettings__Headless=false` để xem trình duyệt.
 
-## Kết quả
+Mặc định Chrome chạy headless. Để xem trình duyệt khi chạy test, đặt biến môi trường `TestSettings__Headless=false`.
+
+Xuất kết quả TRX:
+
 ```bash
 dotnet test FashionStore.Tests/FashionStore.Tests.csproj --logger "trx;LogFileName=fashionstore-tests.trx"
 ```
-Ảnh màn hình khi test lỗi được lưu trong `screenshots/`. CI lưu file TRX làm artifact.
 
-## Lưu ý học thuật
-Các kết quả kiểm thử chỉ được xem là đã chạy khi có log/TRX hoặc GitHub Actions thực tế. Không sử dụng ảnh minh họa giả làm bằng chứng.
+GitHub Actions tự động restore, build, chạy test và lưu TRX artifact mỗi khi push lên nhánh main.
+
+## 6. Sinh viên
+
+- Họ và tên: Phạm Hồ Nhất Trung
+- Mã sinh viên: PD12911
+- Lớp: DS21301
+
+## 7. Lưu ý học thuật
+
+Chỉ ghi nhận test PASS/FAIL theo kết quả thực tế trong Test Explorer, file TRX hoặc GitHub Actions. Không sử dụng ảnh minh họa giả làm bằng chứng.
