@@ -1,1 +1,91 @@
-<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FASHION STORE | Thời trang mỗi ngày</title><link rel="stylesheet" href="styles.css"></head><body><header><a class="logo">FASHION<span>STORE.</span></a><nav><a href="#products">Sản phẩm</a><a href="#about">Giới thiệu</a></nav><button id="open-cart" data-testid="open-cart">Giỏ hàng <b id="cart-count">0</b></button></header><section class="hero"><div><small>NEW COLLECTION 2026</small><h1>Mặc đẹp.<br><i>Sống chất.</i></h1><p>Thiết kế tối giản, chất lượng và dành riêng cho phong cách của bạn.</p><a class="cta" href="#products">KHÁM PHÁ NGAY</a></div><div class="hero-art">FASHION<br>IS YOURS</div></section><main id="products"><small>CURATED FOR YOU</small><h2>Sản phẩm nổi bật</h2><div class="tools"><input id="search" data-testid="search" placeholder="Tìm sản phẩm..."><div id="filters"><button data-cat="all">Tất cả</button><button data-cat="Áo">Áo</button><button data-cat="Quần">Quần</button><button data-cat="Váy">Váy</button><button data-cat="Phụ kiện">Phụ kiện</button></div><select id="sort"><option value="featured">Nổi bật</option><option value="low">Giá thấp đến cao</option><option value="high">Giá cao đến thấp</option></select></div><p id="count"></p><div id="grid" data-testid="products-grid"></div></main><section id="about"><h2>Đơn giản là một phong cách.</h2><p>Thời trang ứng dụng cho nhịp sống hiện đại.</p></section><footer>© 2026 FASHIONSTORE — Demo học tập</footer><aside id="cart"><button id="close-cart">Đóng ×</button><h2>Giỏ hàng</h2><div id="items"></div><p>Tổng cộng: <b id="total">0 ₫</b></p><button id="checkout">Thanh toán</button></aside><div id="modal"><form id="form"><button type="button" id="close-modal">×</button><h2>Thông tin giao hàng</h2><input id="name" placeholder="Họ và tên" required minlength="2"><input id="email" type="email" placeholder="Email" required><input id="phone" placeholder="Số điện thoại" pattern="[0-9]{10,11}" required><input id="address" placeholder="Địa chỉ" required minlength="5"><button type="submit">Xác nhận đặt hàng</button><p id="message"></p></form></div><script src="app.js"></script></body></html>
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="FASHIONSTORE - Cửa hàng thời trang hiện đại. Khám phá bộ sưu tập quần áo, phụ kiện mới nhất.">
+  <meta name="theme-color" content="#f8f6f2">
+  <title>FASHIONSTORE — Thời trang dành cho bạn</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="announcement">MIỄN PHÍ VẬN CHUYỂN CHO ĐƠN HÀNG TỪ 599.000₫ <span>·</span> ĐỔI TRẢ TRONG 7 NGÀY</div>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="FASHIONSTORE trang chủ">FASHION<span>STORE.</span></a>
+    <nav class="main-nav" aria-label="Điều hướng chính">
+      <a href="#home">Trang chủ</a><a href="#products">Sản phẩm</a><a href="#collections">Bộ sưu tập</a><a href="#about">Về chúng tôi</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn mobile-search" id="mobile-search" aria-label="Tìm kiếm">⌕</button>
+      <button class="icon-btn" id="wishlist-toggle" aria-label="Sản phẩm yêu thích">♡<span class="action-count" id="wishlist-count">0</span></button>
+      <button class="cart-trigger" id="open-cart" data-testid="open-cart">Giỏ hàng <span class="cart-count" id="cart-count">0</span></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <p class="eyebrow">BỘ SƯU TẬP MỚI · 2026</p>
+        <h1>Phong cách<br><em>là chính bạn.</em></h1>
+        <p class="hero-desc">Những thiết kế tinh giản, chất liệu dễ chịu và cảm hứng dành cho từng khoảnh khắc thường ngày.</p>
+        <a class="primary-link" href="#products">KHÁM PHÁ BỘ SƯU TẬP <span>↗</span></a>
+        <div class="hero-note"><span>✳</span> NEW SEASON / NEW ENERGY</div>
+      </div>
+      <div class="hero-visual" role="img" aria-label="Ảnh phong cách thời trang"><div class="hero-stamp">STYLE<br>YOUR<br>DAY.</div><span class="hero-caption">THE EVERYDAY EDIT — 2026</span></div>
+    </section>
+
+    <section class="benefits" aria-label="Lợi ích mua sắm">
+      <div><b>01</b><span><strong>Chất lượng chọn lọc</strong><small>Chất liệu thoải mái mỗi ngày</small></span></div>
+      <div><b>02</b><span><strong>Giao hàng toàn quốc</strong><small>Miễn phí từ 599.000₫</small></span></div>
+      <div><b>03</b><span><strong>Đổi trả dễ dàng</strong><small>Trong vòng 7 ngày</small></span></div>
+    </section>
+
+    <section class="catalog section-wrap" id="products">
+      <div class="section-heading"><div><p class="eyebrow">CURATED FOR YOU</p><h2>Chọn món đồ<br><em>của riêng bạn.</em></h2></div><p class="section-intro">Từ những món đồ cơ bản đến điểm nhấn cá tính — tìm cảm hứng mới trong từng thiết kế.</p></div>
+      <div class="catalog-toolbar">
+        <label class="search-box"><span>⌕</span><input id="search" data-testid="search" type="search" placeholder="Tìm tên sản phẩm..." autocomplete="off"><kbd>/</kbd></label>
+        <div class="filter-row" id="filters" aria-label="Lọc danh mục">
+          <button class="filter-btn active" data-cat="all">Tất cả <span>40</span></button>
+          <button class="filter-btn" data-cat="Áo">Áo</button><button class="filter-btn" data-cat="Quần">Quần</button><button class="filter-btn" data-cat="Váy">Váy</button><button class="filter-btn" data-cat="Phụ kiện">Phụ kiện</button>
+        </div>
+        <select id="sort" aria-label="Sắp xếp sản phẩm"><option value="featured">Sắp xếp: Nổi bật</option><option value="low">Giá: Thấp đến cao</option><option value="high">Giá: Cao đến thấp</option><option value="name">Tên: A đến Z</option></select>
+      </div>
+      <div class="result-line"><p id="count" aria-live="polite">40 sản phẩm</p><button id="clear-filters" class="text-button">Xóa bộ lọc ↗</button></div>
+      <div id="grid" class="product-grid" data-testid="products-grid"></div>
+      <p id="empty-state" class="empty-state" hidden>Không tìm thấy sản phẩm phù hợp. Hãy thử từ khóa khác nhé.</p>
+    </section>
+
+    <section class="collection-banner" id="collections"><div><p class="eyebrow">THE MINIMAL EDIT</p><h2>Ít hơn, nhưng<br><em>chất hơn.</em></h2><p>Những item dễ phối, vượt qua mọi xu hướng.</p><a href="#products" class="light-link">MUA SẮM NGAY ↗</a></div><div class="banner-mark">LESS<br>IS<br>MORE.</div></section>
+
+    <section class="about-section" id="about"><p class="eyebrow">OUR PHILOSOPHY</p><h2>Mặc điều bạn thích.<br><em>Sống theo cách bạn muốn.</em></h2><p>FASHIONSTORE tin rằng phong cách không nằm ở việc chạy theo xu hướng. Đó là cách bạn lựa chọn những món đồ phù hợp với bản thân, tự tin và thoải mái trong từng ngày.</p></section>
+  </main>
+
+  <footer class="site-footer"><a class="brand" href="#">FASHION<span>STORE.</span></a><p>Thời trang ứng dụng cho nhịp sống hiện đại.</p><small>© 2026 FASHIONSTORE. Website demo phục vụ mục đích học tập.</small></footer>
+
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+  <aside class="cart-drawer" id="cart" aria-label="Giỏ hàng" aria-hidden="true">
+    <div class="drawer-head"><div><p class="eyebrow">YOUR SELECTION</p><h2>Giỏ hàng <span id="drawer-count">(0)</span></h2></div><button id="close-cart" class="close-btn" aria-label="Đóng giỏ hàng">×</button></div>
+    <div id="items" class="cart-items"></div>
+    <div class="cart-footer"><div class="shipping-hint" id="shipping-hint">Mua thêm để được miễn phí vận chuyển.</div><div class="subtotal"><span>Tạm tính</span><strong id="total">0 ₫</strong></div><small>Phí vận chuyển và ưu đãi sẽ được xác nhận khi đặt hàng.</small><button id="checkout" class="checkout-btn">TIẾN HÀNH THANH TOÁN ↗</button></div>
+  </aside>
+
+  <div class="modal-backdrop" id="modal" aria-hidden="true">
+    <form id="form" class="checkout-modal">
+      <button type="button" id="close-modal" class="close-btn modal-close" aria-label="Đóng">×</button>
+      <p class="eyebrow">ONE LAST STEP</p><h2>Thông tin<br><em>giao hàng.</em></h2>
+      <div class="checkout-summary" id="checkout-summary"></div>
+      <label>Họ và tên<input id="name" name="name" placeholder="Nguyễn Văn An" required minlength="2"></label>
+      <div class="form-two"><label>Email<input id="email" name="email" type="email" placeholder="email@example.com" required></label><label>Số điện thoại<input id="phone" name="phone" type="tel" placeholder="0901234567" pattern="[0-9]{10,11}" required></label></div>
+      <label>Địa chỉ nhận hàng<input id="address" name="address" placeholder="Số nhà, đường, phường, tỉnh/thành" required minlength="5"></label>
+      <label>Ghi chú (không bắt buộc)<textarea id="note" name="note" rows="2" placeholder="Ghi chú cho cửa hàng..."></textarea></label>
+      <button type="submit" class="checkout-btn">XÁC NHẬN ĐẶT HÀNG</button><p id="message" class="form-message" role="status"></p>
+      <small class="demo-note">Đây là quy trình đặt hàng mô phỏng, chưa kết nối cổng thanh toán thật.</small>
+    </form>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
